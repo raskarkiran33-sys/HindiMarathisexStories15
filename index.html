@@ -8,6 +8,9 @@
 <title>Marathi Sex Stories | Marathi Adult Fiction</title>
 <meta name="description" content="Read Marathi romance, relationship and fictional stories.">
 
+<!-- ExoClick Site Verification -->
+<meta name="6a97888e-site-verification" content="b5d7feb4611dacc21956b6bd66f33e72">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
@@ -266,80 +269,6 @@ color:#c6b5bb;
 padding:20px;
 }
 
-.ad-wrap{
-max-width:1100px;
-margin:24px auto;
-padding:0 15px;
-}
-
-.ad-slot{
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-gap:10px;
-width:100%;
-min-height:90px;
-padding:14px 10px;
-overflow:hidden;
-text-align:center;
-background:#171116;
-border:1px solid #38232d;
-border-radius:10px;
-}
-
-.ad-label{
-display:block;
-color:#9f8992;
-font-size:10px;
-font-weight:700;
-letter-spacing:1.5px;
-text-transform:uppercase;
-}
-
-.ad-slot iframe{
-max-width:100%;
-}
-
-.ad-vertical{
-max-width:190px;
-min-height:620px;
-margin:26px auto;
-}
-
-.ad-sponsored-link{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-width:min(100%,420px);
-min-height:48px;
-padding:13px 18px;
-color:#f2c6d4;
-background:#291923;
-border:1px solid #704052;
-border-radius:8px;
-text-decoration:none;
-font-weight:700;
-}
-
-.inline-article-ad{
-margin:28px auto;
-padding:0 5px;
-}
-
-.inline-article-ad .ad-slot{
-min-height:110px;
-}
-
-.inline-ad-container{
-width:100%;
-min-height:75px;
-display:flex;
-justify-content:center;
-align-items:center;
-overflow:hidden;
-}
-
 .hidden{display:none!important}
 
 footer{
@@ -368,7 +297,6 @@ margin-top:50px;
 </header>
 
 <!-- HOME PAGE -->
-
 <div id="homePage">
 
 <nav>
@@ -406,7 +334,6 @@ oninput="filterStories()">
 </div>
 
 <!-- CATEGORY PAGE -->
-
 <section id="categoryPage" class="container hidden">
 
 <button onclick="showHome()">← Home</button>
@@ -420,8 +347,9 @@ Category Stories
 
 </section>
 
-<!-- INDIVIDUAL STORY PAGE -->
+<!-- ExoClick ad slots will be added after receiving actual Zone code. -->
 
+<!-- INDIVIDUAL STORY PAGE -->
 <section class="reader" id="reader">
 
 <button class="back" onclick="showHome()">
@@ -430,41 +358,9 @@ Category Stories
 
 <div id="storyContent"></div>
 
-<!-- BOTTOM AD 1 -->
-
-<div class="ad-wrap">
-<div class="ad-slot">
-<span class="ad-label">Advertisement</span>
-<div id="container-ad941f0969e38fcde433e275fb2f62c5"></div>
-</div>
-</div>
-
-<!-- BOTTOM AD 2 -->
-
-<div class="ad-slot ad-vertical">
-<span class="ad-label">Advertisement</span>
-</div>
-
-<!-- BOTTOM AD 3 -->
-
-<div class="ad-wrap">
-<div class="ad-slot">
-<span class="ad-label">Sponsored</span>
-
-<a class="ad-sponsored-link"
-href="https://asiaso.org/4/acb6afe6c53e6cd2e890a932f33d0b03"
-target="_blank"
-rel="sponsored nofollow noopener">
-Visit Sponsored Offer →
-</a>
-
-</div>
-</div>
-
 </section>
 
 <!-- ADD NEW STORY PAGE -->
-
 <section id="adminPage" class="hidden">
 
 <nav>
@@ -531,7 +427,6 @@ placeholder="अपनी पूरी कहानी यहाँ Paste कर
 <script>
 
 // DEFAULT STORIES
-
 const defaultStories = [
 
 {
@@ -573,38 +468,29 @@ content:"मित्रांनो, माझं नाव नीरज आह
 ];
 
 // LOAD STORIES
-
 let stories=[];
 
 try{
-
 const saved=localStorage.getItem("rahasyaStories");
-
 stories=saved?JSON.parse(saved):defaultStories;
 
 if(!Array.isArray(stories)){
 stories=defaultStories;
 }
-
 }catch(e){
 stories=defaultStories;
 }
 
 function saveStories(){
-
 localStorage.setItem(
 "rahasyaStories",
 JSON.stringify(stories)
 );
-
 }
 
 // SECURITY
-
 function escapeHTML(text){
-
 return String(text??"").replace(/[&<>"']/g,function(char){
-
 return {
 "&":"&amp;",
 "<":"&lt;",
@@ -612,13 +498,10 @@ return {
 '"':"&quot;",
 "'":"&#39;"
 }[char];
-
 });
-
 }
 
 // CATEGORIES
-
 function displayCategories(){
 
 const box=document.getElementById("categoryButtons");
@@ -636,38 +519,28 @@ const categories=[
 box.innerHTML="";
 
 categories.forEach(category=>{
-
 const btn=document.createElement("button");
-
 btn.textContent=category;
-
 btn.onclick=()=>openCategory(category);
-
 box.appendChild(btn);
-
 });
 
 }
 
 // DISPLAY STORIES
-
 function displayStories(list){
 
 const grid=document.getElementById("storyGrid");
-
 grid.innerHTML="";
 
 if(!list.length){
-
 grid.innerHTML='<p class="empty">कोणतीही कथा सापडली नाही.</p>';
-
 return;
 }
 
 list.forEach(story=>{
 
 const card=document.createElement("article");
-
 card.className="story-card";
 
 const image=story.image
@@ -704,27 +577,18 @@ grid.appendChild(card);
 }
 
 // CATEGORY PAGE
-
 function openCategory(category){
 
 document.getElementById("homePage").classList.add("hidden");
-
 document.getElementById("adminPage").classList.add("hidden");
-
 document.getElementById("reader").style.display="none";
-
 document.getElementById("categoryPage").classList.remove("hidden");
-
 document.getElementById("categoryHeading").textContent=category;
 
-const filtered=stories.filter(
-s=>s.category===category
-);
-
+const filtered=stories.filter(s=>s.category===category);
 displayCategoryStories(filtered);
 
 history.pushState({}, "", "?category="+encodeURIComponent(category));
-
 window.scrollTo(0,0);
 
 }
@@ -732,20 +596,16 @@ window.scrollTo(0,0);
 function displayCategoryStories(list){
 
 const grid=document.getElementById("categoryGrid");
-
 grid.innerHTML="";
 
 if(!list.length){
-
 grid.innerHTML='<p class="empty">या Category मध्ये अजून कथा उपलब्ध नाहीत.</p>';
-
 return;
 }
 
 list.forEach(story=>{
 
 const card=document.createElement("article");
-
 card.className="story-card";
 
 const image=story.image
@@ -782,190 +642,54 @@ grid.appendChild(card);
 }
 
 // ADD NEW STORY
-
 function addStory(){
 
 const title=document.getElementById("storyTitle").value.trim();
-
 const category=document.getElementById("storyCategory").value;
-
 const image=document.getElementById("storyImage").value.trim();
-
 const content=document.getElementById("storyText").value.trim();
-
 const message=document.getElementById("message");
 
 if(!title||!content){
-
 message.style.color="#ff9999";
-
 message.textContent="कथेचे नाव आणि पूर्ण कथा भरा.";
-
 return;
 }
 
 const newStory={
-
 id:Date.now(),
-
 title:title,
-
 category:category,
-
 image:image,
-
 description:content.substring(0,120).replace(/\s+/g," ")+"...",
-
 content:content
-
 };
 
 stories.unshift(newStory);
 
 try{
-
 saveStories();
-
 }catch(e){
-
 stories.shift();
-
 message.style.color="#ff9999";
-
 message.textContent="Storage भरले आहे.";
-
 return;
 }
 
 document.getElementById("storyTitle").value="";
-
 document.getElementById("storyImage").value="";
-
 document.getElementById("storyText").value="";
 
 message.style.color="#a9e6b5";
-
 message.textContent="✓ कथा यशस्वीरित्या Publish झाली!";
 
 setTimeout(()=>{
-
 window.location.href="?";
-
 },1200);
 
 }
 
-// POPUNDER AD
-
-let popunderLoaded=false;
-
-function loadPopunder(){
-
-if(popunderLoaded)return;
-
-popunderLoaded=true;
-
-const popunder=document.createElement("script");
-
-popunder.src=
-"https://ahuramazda.org/1/3b088348b9d7de9d570ca1694aee3136";
-
-popunder.setAttribute("data-cfasync","false");
-
-document.body.appendChild(popunder);
-
-}
-
-// BANNER AD LOADER
-
-function loadBannerAd(container){
-
-if(!container)return;
-
-container.innerHTML="";
-
-const script=document.createElement("script");
-
-script.async=true;
-
-script.src=
-"https://brijmohan.org/21/ad941f0969e38fcde433e275fb2f62c5";
-
-script.setAttribute("data-cfasync","false");
-
-container.appendChild(script);
-
-}
-
-// ALL STORY ADS
-
-function loadAds(){
-
-const reader=document.getElementById("reader");
-
-const vertical=document.querySelector(".ad-vertical");
-
-// INLINE ADS
-
-const inlineSlots=
-document.querySelectorAll(".inline-ad-container");
-
-inlineSlots.forEach(slot=>{
-
-loadBannerAd(slot);
-
-});
-
-// BOTTOM BANNER
-
-const bottomBanner=document.getElementById(
-"container-ad941f0969e38fcde433e275fb2f62c5"
-);
-
-loadBannerAd(bottomBanner);
-
-// VERTICAL AD
-
-vertical.innerHTML=
-'<span class="ad-label">Advertisement</span>';
-
-const options=document.createElement("script");
-
-options.textContent=`
-atOptions = {
-'key':'5dd6c1d247b92ed54d7a585e5b47c830',
-'format':'iframe',
-'height':600,
-'width':160,
-'params':{}
-};`;
-
-vertical.appendChild(options);
-
-const adScript=document.createElement("script");
-
-adScript.src=
-"https://brijmohan.org/22/5dd6c1d247b92ed54d7a585e5b47c830";
-
-adScript.setAttribute("data-cfasync","false");
-
-vertical.appendChild(adScript);
-
-// ADDITIONAL AD
-
-const ad3=document.createElement("script");
-
-ad3.src=
-"https://brijmohan.org/14/9c1544038af7778826d0cb279ae3cf2d";
-
-ad3.setAttribute("data-cfasync","false");
-
-reader.appendChild(ad3);
-
-}
-
 // OPEN STORY
-
 function openStory(id){
 
 const story=stories.find(
@@ -975,66 +699,28 @@ s=>String(s.id)===String(id)
 if(!story)return;
 
 document.getElementById("homePage").classList.add("hidden");
-
 document.getElementById("categoryPage").classList.add("hidden");
-
 document.getElementById("adminPage").classList.add("hidden");
-
 document.getElementById("reader").style.display="block";
 
 // CREATE ARTICLE PARAGRAPHS
-
 const paragraphs=String(story.content)
-
 .split(/\n\s*\n/)
-
 .map(p=>p.trim())
-
 .filter(Boolean);
 
-let articleHTML="";
-
-paragraphs.forEach((p,index)=>{
-
-articleHTML+=
-"<p>"+escapeHTML(p).replace(/\n/g,"<br>")+"</p>";
-
-// AD AFTER EVERY 3 PARAGRAPHS
-
-if((index+1)%3===0 && index!==paragraphs.length-1){
-
-articleHTML+=`
-
-<div class="ad-wrap inline-article-ad">
-
-<div class="ad-slot">
-
-<span class="ad-label">Advertisement</span>
-
-<div class="inline-ad-container"></div>
-
-</div>
-
-</div>
-
-`;
-
-}
-
-});
+const articleHTML=paragraphs.map(p=>
+"<p>"+escapeHTML(p).replace(/\n/g,"<br>")+"</p>"
+).join("");
 
 // STORY IMAGE
-
 const image=story.image
-
 ?`<img src="${escapeHTML(story.image)}"
 alt="${escapeHTML(story.title)}"
 onerror="this.style.display='none'">`
-
 :"";
 
 // DISPLAY STORY
-
 document.getElementById("storyContent").innerHTML=`
 
 ${image}
@@ -1050,7 +736,6 @@ ${articleHTML}
 `;
 
 // UPDATE URL
-
 history.pushState(
 {},
 "",
@@ -1059,32 +744,19 @@ history.pushState(
 
 window.scrollTo(0,0);
 
-// LOAD ADS ONLY ON STORY PAGE
-
-loadAds();
-
-// LOAD POPUNDER SCRIPT
-
-loadPopunder();
-
 }
 
 // HOME PAGE
-
 function showHome(){
 
 document.getElementById("reader").style.display="none";
-
 document.getElementById("categoryPage").classList.add("hidden");
-
 document.getElementById("adminPage").classList.add("hidden");
-
 document.getElementById("homePage").classList.remove("hidden");
 
 history.pushState({}, "", "?");
 
 displayCategories();
-
 displayStories(stories);
 
 window.scrollTo(0,0);
@@ -1092,19 +764,14 @@ window.scrollTo(0,0);
 }
 
 // SEARCH
-
 function filterStories(){
 
 const value=document.getElementById("search").value.toLowerCase();
 
 const filtered=stories.filter(story=>
-
 story.title.toLowerCase().includes(value)||
-
 story.category.toLowerCase().includes(value)||
-
 (story.description||"").toLowerCase().includes(value)
-
 );
 
 displayStories(filtered);
@@ -1112,7 +779,6 @@ displayStories(filtered);
 }
 
 // PAGE ROUTING
-
 function startPage(){
 
 const params=new URLSearchParams(location.search);
@@ -1120,11 +786,8 @@ const params=new URLSearchParams(location.search);
 if(params.get("admin")==="1"){
 
 document.getElementById("homePage").classList.add("hidden");
-
 document.getElementById("reader").style.display="none";
-
 document.getElementById("categoryPage").classList.add("hidden");
-
 document.getElementById("adminPage").classList.remove("hidden");
 
 return;
@@ -1132,29 +795,21 @@ return;
 }
 
 if(params.has("story")){
-
 openStory(params.get("story"));
-
 return;
-
 }
 
 if(params.has("category")){
-
 openCategory(params.get("category"));
-
 return;
-
 }
 
 displayCategories();
-
 displayStories(stories);
 
 }
 
 window.addEventListener("popstate",startPage);
-
 startPage();
 
 </script>
